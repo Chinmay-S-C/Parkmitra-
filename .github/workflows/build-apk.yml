@@ -26,12 +26,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses & ensure platform 37
+      - name: Accept Android SDK licenses & install Android 37
         run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-37" || true
+          sdkmanager "platform-tools" "platforms;android-37"
 
       - name: Build Debug APK
         working-directory: android
