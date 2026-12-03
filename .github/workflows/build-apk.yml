@@ -13,12 +13,11 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: '24'
 
       - name: Install dependencies & sync Capacitor Android
         run: |
-          npm ci
+          npm install
           npm run build
           npx cap sync android
 
@@ -29,8 +28,10 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses || true
+      - name: Accept Android SDK licenses & ensure platform 37
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-37" || true
 
       - name: Build Debug APK
         working-directory: android
